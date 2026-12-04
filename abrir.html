@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Página puente para compartir viajes de Next Stop.
+     Enlace: abrir.html?c=praga&d=3
+     En Android abre la app en ese viaje; si no la tiene, va a Google Play.
+     Hay que alojarla en una web propia y poner su dirección en SHARE_URL (src/config.ts). -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Stop</title>
+<meta property="og:title" content="Next Stop — your trip, day by day">
+<meta property="og:description" content="Open this trip in the Next Stop app.">
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0F1E3D;color:#fff;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+  main{padding:32px;max-width:420px}
+  h1{font-size:30px;margin:0 0 8px}
+  p{opacity:.85;line-height:1.5}
+  a.btn{display:block;margin:14px 0;padding:16px;border-radius:14px;background:#F0643C;color:#fff;
+        font-weight:800;text-decoration:none;font-size:17px}
+  a.alt{background:transparent;border:1px solid rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<main>
+  <h1>next stop club</h1>
+  <p id="msg">Opening your trip…</p>
+  <a class="btn" id="open" href="#">Open in the app</a>
+  <a class="btn alt" id="store" href="#">Get it on Google Play</a>
+</main>
+<script>
+  const PKG = 'com.nextstopclub.app';
+  const STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
+  const q = new URLSearchParams(location.search);
+  const c = (q.get('c') || '').replace(/[^a-z0-9-]/g, '');
+  const d = String(Math.min(Math.max(parseInt(q.get('d') || '3', 10) || 3, 1), 14));
+  const path = c ? 'ciudad/' + c + '?dias=' + d : '';
+  const intent = 'intent://' + path + '#Intent;scheme=nextstopclub;package=' + PKG +
+    ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+  const open = /android/i.test(navigator.userAgent) ? intent : 'nextstopclub://' + path;
+  document.getElementById('open').href = open;
+  document.getElementById('store').href = STORE;
+  if (/android/i.test(navigator.userAgent)) location.href = intent;
+  else document.getElementById('msg').textContent = 'Next Stop is on Android for now. Download it from Google Play.';
+</script>
+</body>
+</html>
