@@ -1,5 +1,483 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Next Stop</title>
-<meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.nextstopclub.app">
-</head><body><a href="https://play.google.com/store/apps/details?id=com.nextstopclub.app">Next Stop on Google Play</a></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Stop Club — European trips, planned day by day</title>
+<meta name="description" content="Next Stop Club plans your European trip day by day: what to see, when to go, where to sleep and how to get around. 37 destinations. App coming soon.">
+<meta property="og:title" content="Next Stop Club — European trips, planned day by day">
+<meta property="og:description" content="37 European destinations with day-by-day itineraries. App coming soon.">
+<meta property="og:image" content="https://nextstopclub.github.io/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--ink:#0F1E3D;--accent:#F0643C;--bg:#FBF7F2;--muted:#5B6478;--card:#fff;--line:#E7E1D8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--accent)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.4px;color:var(--ink);text-decoration:none}
+  .brand img{width:36px;height:36px;border-radius:9px}
+  nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+  .hero{background:var(--ink);color:#fff;border-radius:28px;padding:64px 40px;margin-top:8px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:14px 0 16px;letter-spacing:-1.5px;max-width:760px}
+  .hero p{font-size:19px;opacity:.88;max-width:620px;margin:0}
+  .soon{display:inline-block;background:var(--accent);color:#fff;font-weight:800;padding:7px 14px;border-radius:999px;font-size:14px;letter-spacing:.3px;text-transform:uppercase}
+  .stats{display:flex;gap:32px;margin-top:34px;flex-wrap:wrap}
+  .stats b{display:block;font-size:30px}
+  .stats span{opacity:.75;font-size:14px}
+  section{padding:56px 0 8px}
+  h2{font-size:34px;letter-spacing:-.8px;margin:0 0 8px}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:700px}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .feature .ico{font-size:28px}
+  .feature h3{margin:10px 0 6px;font-size:18px}
+  .feature p{margin:0;color:var(--muted);font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+  .card img{width:100%;height:170px;object-fit:cover;display:block;background:#ddd}
+  .card .txt{padding:14px 16px 16px}
+  .card h3{margin:0;font-size:19px}
+  .card .where{color:var(--muted);font-size:13px;margin:2px 0 8px}
+  .card p{margin:0;font-size:14.5px}
+  .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+  .sample{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+  .day{padding:14px 0;border-top:1px solid var(--line)}
+  .day:first-of-type{border-top:0}
+  .day h4{margin:0 0 8px;font-size:18px}
+  .day h4 span{color:var(--accent);margin-right:6px}
+  .day ul{margin:0;padding:0;list-style:none}
+  .day li{padding:5px 0;font-size:15px}
+  .day li b{display:inline-block;min-width:92px;color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  .partners{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+  .cta{background:var(--accent);color:#fff;border-radius:28px;padding:44px 36px;text-align:center;margin-top:56px}
+  .cta h2{color:#fff}
+  .cta p{opacity:.95;margin:0 auto;max-width:560px}
+  footer{color:var(--muted);font-size:14px;padding:40px 0 50px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:640px){.hero{padding:44px 24px}nav a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="">Next Stop Club</a>
+    <nav><a href="#destinations">Destinations</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="hero">
+    <span class="soon">App coming soon · Android</span>
+    <h1>Your European trip, planned day by day.</h1>
+    <p>Next Stop Club tells you what to see each morning, afternoon and evening, the best month to go, where to sleep and how to get around, for 37 of Europe's favourite destinations.</p>
+    <div class="stats">
+      <div><b>37</b><span>destinations</span></div>
+      <div><b>654+</b><span>places with tips</span></div>
+      <div><b>6</b><span>languages</span></div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="lead">Pick a destination and how many days you have. Next Stop Club builds the plan for you.</p>
+    <div class="features">
+      <div class="feature"><div class="ico">🗺️</div><h3>Day-by-day itineraries</h3><p>Every day split into morning, afternoon and evening, with why each place is worth it and a local tip.</p></div>
+      <div class="feature"><div class="ico">📅</div><h3>The right time to go</h3><p>Ideas that match the season: Christmas markets in December, beaches in summer, Lapland in winter.</p></div>
+      <div class="feature"><div class="ico">🛏️</div><h3>Where to sleep</h3><p>The best area to stay in for each trip, with prices and availability from trusted booking sites.</p></div>
+      <div class="feature"><div class="ico">🚗</div><h3>Road trips</h3><p>Routes like the Scottish Highlands, the Alps or Lapland, with where to pick up your car and where to sleep each night.</p></div>
+    </div>
+  </section>
+
+  <section id="destinations">
+    <h2>Destinations</h2>
+    <p class="lead">City breaks, villages and road trips across Europe. More are added with every update.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Prague_%286365119737%29.jpg/640px-Prague_%286365119737%29.jpg" alt="Prague" loading="lazy">
+        
+        <div class="txt">
+          <h3>Prague</h3>
+          <p class="where">🇨🇿 Czech Republic · 3–7 days</p>
+          <p>A Gothic fairy tale on the banks of the Vltava</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/640px-Colosseo_2020.jpg" alt="Rome" loading="lazy">
+        
+        <div class="txt">
+          <h3>Rome</h3>
+          <p class="where">🇮🇹 Italy · 4–7 days</p>
+          <p>Three thousand years of history on every corner</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/640px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg" alt="Paris" loading="lazy">
+        
+        <div class="txt">
+          <h3>Paris</h3>
+          <p class="where">🇫🇷 France · 4–7 days</p>
+          <p>Light, museums and croissants on every corner</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/640px-London_Skyline_%28125508655%29.jpeg" alt="London" loading="lazy">
+        
+        <div class="txt">
+          <h3>London</h3>
+          <p class="where">🇬🇧 United Kingdom · 4–7 days</p>
+          <p>Royalty, free museums and neighbourhoods with a thousand faces</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Evening_light_over_Barcelona.jpg/640px-Evening_light_over_Barcelona.jpg" alt="Barcelona" loading="lazy">
+        
+        <div class="txt">
+          <h3>Barcelona</h3>
+          <p class="where">🇪🇸 Spain · 4–7 days</p>
+          <p>Gaudí, the sea and tapas in the same afternoon</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Amsterdam%27s_Canals.jpg" alt="Amsterdam" loading="lazy">
+        
+        <div class="txt">
+          <h3>Amsterdam</h3>
+          <p class="where">🇳🇱 Netherlands · 3–7 days</p>
+          <p>Canals, bikes and the best painting museums</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lisbon_%2836831596786%29_%28cropped%29.jpg/640px-Lisbon_%2836831596786%29_%28cropped%29.jpg" alt="Lisbon" loading="lazy">
+        
+        <div class="txt">
+          <h3>Lisbon</h3>
+          <p class="where">🇵🇹 Portugal · 4–7 days</p>
+          <p>Trams, viewpoints and custard tarts by the river</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Palais_Schwarzenberg_Wien_Sept_2020_1.jpg/640px-Palais_Schwarzenberg_Wien_Sept_2020_1.jpg" alt="Vienna" loading="lazy">
+        
+        <div class="txt">
+          <h3>Vienna</h3>
+          <p class="where">🇦🇹 Austria · 3–7 days</p>
+          <p>Imperial palaces, historic cafés and classical music</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/640px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg" alt="Berlin" loading="lazy">
+        
+        <div class="txt">
+          <h3>Berlin</h3>
+          <p class="where">🇩🇪 Germany · 3–7 days</p>
+          <p>Living history, street art and the best nightlife in Europe</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg/640px-View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg" alt="Colmar" loading="lazy">
+        
+        <div class="txt">
+          <h3>Colmar</h3>
+          <p class="where">🇫🇷 France · 2–4 days</p>
+          <p>Colourful houses and canals in the heart of Alsace</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG/640px-Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG" alt="Annecy" loading="lazy">
+        
+        <div class="txt">
+          <h3>Annecy</h3>
+          <p class="where">🇫🇷 France · 2–4 days</p>
+          <p>The Venice of the Alps, with the cleanest lake in Europe</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/640px-Mont-Saint-Michel_vu_du_ciel.jpg" alt="Mont-Saint-Michel" loading="lazy">
+        
+        <div class="txt">
+          <h3>Mont-Saint-Michel</h3>
+          <p class="where">🇫🇷 France · 2–4 days</p>
+          <p>An abbey on an island the sea surrounds twice a day</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/1_gordes_pano_2016.jpg/640px-1_gordes_pano_2016.jpg" alt="Gordes and the Luberon" loading="lazy">
+        
+        <div class="txt">
+          <h3>Gordes and the Luberon</h3>
+          <p class="where">🇫🇷 France · 2–4 days</p>
+          <p>Hilltop stone villages and lavender fields in Provence</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/1_carcassonne_aerial_2016.jpg/640px-1_carcassonne_aerial_2016.jpg" alt="Carcassonne" loading="lazy">
+        
+        <div class="txt">
+          <h3>Carcassonne</h3>
+          <p class="where">🇫🇷 France · 2–4 days</p>
+          <p>The largest walled medieval city in Europe</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Br%C3%BCgge_Blick_vom_Belfried_4.jpg/640px-Br%C3%BCgge_Blick_vom_Belfried_4.jpg" alt="Bruges" loading="lazy">
+        
+        <div class="txt">
+          <h3>Bruges</h3>
+          <p class="where">🇧🇪 Belgium · 2–4 days</p>
+          <p>Canals, chocolate and an intact medieval town</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Hallstatt_-_Zentrum_.JPG/640px-Hallstatt_-_Zentrum_.JPG" alt="Hallstatt" loading="lazy">
+        
+        <div class="txt">
+          <h3>Hallstatt</h3>
+          <p class="where">🇦🇹 Austria · 2–4 days</p>
+          <p>The postcard village on a lake in the Alps</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cinque_Terre_%28Italy%2C_October_2020%29_-_24_%2850543603956%29.jpg/640px-Cinque_Terre_%28Italy%2C_October_2020%29_-_24_%2850543603956%29.jpg" alt="Cinque Terre" loading="lazy">
+        
+        <div class="txt">
+          <h3>Cinque Terre</h3>
+          <p class="where">🇮🇹 Italy · 2–4 days</p>
+          <p>Five colourful villages clinging above the sea</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg/640px-The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg" alt="Dubrovnik" loading="lazy">
+        
+        <div class="txt">
+          <h3>Dubrovnik</h3>
+          <p class="where">🇭🇷 Croatia · 3–4 days</p>
+          <p>White stone walls over the Adriatic</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Oia_sunset_-_panoramio_%282%29.jpg/640px-Oia_sunset_-_panoramio_%282%29.jpg" alt="Santorini" loading="lazy">
+        
+        <div class="txt">
+          <h3>Santorini</h3>
+          <p class="where">🇬🇷 Greece · 3–4 days</p>
+          <p>White houses, blue domes and the best sunset in the world</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/View_from_Gell%C3%A9rt_Hill_to_the_Danube%2C_Hungary_-_Budapest_%2828493220635%29.jpg/640px-View_from_Gell%C3%A9rt_Hill_to_the_Danube%2C_Hungary_-_Budapest_%2828493220635%29.jpg" alt="Budapest" loading="lazy">
+        
+        <div class="txt">
+          <h3>Budapest</h3>
+          <p class="where">🇭🇺 Hungary · 3–7 days</p>
+          <p>Thermal baths and palaces on the Danube</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Firenze_-_Piazzale_Michelangelo%2C_Firenze%2C_Italy_-_April_6%2C_2015_02.jpg/640px-Firenze_-_Piazzale_Michelangelo%2C_Firenze%2C_Italy_-_April_6%2C_2015_02.jpg" alt="Florence" loading="lazy">
+        
+        <div class="txt">
+          <h3>Florence</h3>
+          <p class="where">🇮🇹 Italy · 3–7 days</p>
+          <p>The cradle of the Renaissance, in the heart of Tuscany</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Venezia_aerial_view.jpg/640px-Venezia_aerial_view.jpg" alt="Venice" loading="lazy">
+        
+        <div class="txt">
+          <h3>Venice</h3>
+          <p class="where">🇮🇹 Italy · 3–5 days</p>
+          <p>A whole city on the water, without cars</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Sevilla_Cathedral_-_Southeast.jpg/640px-Sevilla_Cathedral_-_Southeast.jpg" alt="Seville" loading="lazy">
+        
+        <div class="txt">
+          <h3>Seville</h3>
+          <p class="where">🇪🇸 Spain · 3–7 days</p>
+          <p>Orange blossom, patios and flamenco in southern Spain</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Historical_peninsula_and_modern_skyline_of_Istanbul.jpg/640px-Historical_peninsula_and_modern_skyline_of_Istanbul.jpg" alt="Istanbul" loading="lazy">
+        
+        <div class="txt">
+          <h3>Istanbul</h3>
+          <p class="where">🇹🇷 Turkey · 4–7 days</p>
+          <p>Between Europe and Asia, mosques and bazaars</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg/640px-Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg" alt="Madrid" loading="lazy">
+        
+        <div class="txt">
+          <h3>Madrid</h3>
+          <p class="where">🇪🇸 Spain · 3–7 days</p>
+          <p>Top museums, tapas and street life until late</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Skyline_of_Edinburgh.jpg/640px-Skyline_of_Edinburgh.jpg" alt="Edinburgh" loading="lazy">
+        
+        <div class="txt">
+          <h3>Edinburgh</h3>
+          <p class="where">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland · 3–7 days</p>
+          <p>Castles, medieval closes and the Highlands nearby</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/2018_-_Christiansborg_from_the_Marble_Bridge.jpg/640px-2018_-_Christiansborg_from_the_Marble_Bridge.jpg" alt="Copenhagen" loading="lazy">
+        
+        <div class="txt">
+          <h3>Copenhagen</h3>
+          <p class="where">🇩🇰 Denmark · 3–7 days</p>
+          <p>Colourful canals, bikes and Nordic design</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Athens_Acropolis_at_Daybreak.jpg/640px-Athens_Acropolis_at_Daybreak.jpg" alt="Athens" loading="lazy">
+        
+        <div class="txt">
+          <h3>Athens</h3>
+          <p class="where">🇬🇷 Greece · 3–7 days</p>
+          <p>The Acropolis, tavernas and the islands a ferry away</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Napoli_-_Maschio_Angioino_-_202209302342_3.jpg/640px-Napoli_-_Maschio_Angioino_-_202209302342_3.jpg" alt="Naples" loading="lazy">
+        
+        <div class="txt">
+          <h3>Naples</h3>
+          <p class="where">🇮🇹 Italy · 3–7 days</p>
+          <p>The best pizza in the world, Pompeii and the Amalfi Coast</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Eilean_Donan_Castle%2C_Scotland_-_Jan_2011.jpg/640px-Eilean_Donan_Castle%2C_Scotland_-_Jan_2011.jpg" alt="Scotland" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>Scotland</h3>
+          <p class="where">🏴󠁧󠁢󠁳󠁣󠁴󠁿 United Kingdom · 5–6 days</p>
+          <p>Castles, lochs and the Isle of Skye by car</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Lago_Ercina_2015.jpg/640px-Lago_Ercina_2015.jpg" alt="Asturias" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>Asturias</h3>
+          <p class="where">🇪🇸 Spain · 4–5 days</p>
+          <p>Mountains, fishing villages and cider</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/ColegiataSantillana-1.jpg" alt="Cantabria" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>Cantabria</h3>
+          <p class="where">🇪🇸 Spain · 3–4 days</p>
+          <p>Beaches, stone villages and the Picos de Europa</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cudillero_Asturias.jpg/640px-Cudillero_Asturias.jpg" alt="Asturias &amp; Cantabria" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>Asturias &amp; Cantabria</h3>
+          <p class="where">🇪🇸 Spain · 7–8 days</p>
+          <p>Green northern Spain end to end, Oviedo to Santander</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Arlington_Row_Bibury.jpg/640px-Arlington_Row_Bibury.jpg" alt="English countryside" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>English countryside</h3>
+          <p class="where">🇬🇧 England · 3–4 days</p>
+          <p>The Cotswolds: golden-stone villages, Oxford and Bath</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/0_Riquewihr_%281%29.jpg/640px-0_Riquewihr_%281%29.jpg" alt="Alsace" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>Alsace</h3>
+          <p class="where">🇫🇷 France · 3–4 days</p>
+          <p>Christmas markets and fairy-tale villages</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Arctic_circle_santa_village.jpg" alt="Lapland" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>Lapland</h3>
+          <p class="where">🇫🇮 Finland · 4–5 days</p>
+          <p>Santa Claus, huskies and the northern lights</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Matterhorn_from_Domh%C3%BCtte_-_2.jpg/640px-Matterhorn_from_Domh%C3%BCtte_-_2.jpg" alt="Alps Road Trip" loading="lazy">
+        <span class="tag">Road trip</span>
+        <div class="txt">
+          <h3>Alps Road Trip</h3>
+          <p class="where">🇨🇭 Switzerland · 5–6 days</p>
+          <p>Turquoise lakes, mountain trains and the Matterhorn</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sample">
+    <h2>Sample: Prague in 3 days</h2>
+    <p class="lead">This is what a plan looks like in the app.</p>
+    <div class="sample">
+        <div class="day">
+          <h4><span>Day 1</span> Old Town</h4>
+          <ul>
+            <li><b>Morning</b> <strong>Old Town Square</strong> — The heart of Prague: colourful façades and Gothic towers.</li>
+            <li><b>Morning</b> <strong>Astronomical Clock</strong> — Working since 1410. Every hour on the hour, the apostles parade.</li>
+            <li><b>Afternoon</b> <strong>Týn Church</strong> — Its two 80 m towers are Prague's skyline.</li>
+            <li><b>Evening</b> <strong>Charles Bridge</strong> — 30 Baroque statues and the castle lit up behind.</li>
+          </ul>
+        </div>
+        <div class="day">
+          <h4><span>Day 2</span> Castle and Malá Strana</h4>
+          <ul>
+            <li><b>Morning</b> <strong>Prague Castle</strong> — The largest ancient castle complex in the world.</li>
+            <li><b>Morning</b> <strong>St Vitus Cathedral</strong> — Mucha stained glass and 600 years of building work.</li>
+            <li><b>Afternoon</b> <strong>Golden Lane</strong> — Tiny colourful houses; Kafka lived at No. 22.</li>
+            <li><b>Afternoon</b> <strong>John Lennon Wall</strong> — Peace graffiti that changes every week.</li>
+            <li><b>Evening</b> <strong>Petřín Tower</strong> — A mini Eiffel Tower with all of Prague at your feet.</li>
+          </ul>
+        </div>
+        <div class="day">
+          <h4><span>Day 3</span> Jewish Quarter and New Town</h4>
+          <ul>
+            <li><b>Morning</b> <strong>Jewish Quarter</strong> — Synagogues and the oldest Jewish cemetery in Europe.</li>
+            <li><b>Morning</b> <strong>Old-New Synagogue</strong> — The oldest active synagogue in Europe. Legend says it keeps the Golem.</li>
+            <li><b>Afternoon</b> <strong>Wenceslas Square</strong> — The stage of the Velvet Revolution.</li>
+            <li><b>Evening</b> <strong>Dancing House</strong> — Two towers that dance: Fred and Ginger, by Frank Gehry.</li>
+          </ul>
+        </div>
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="partners">
+      <h2>Booking your trip</h2>
+      <p class="lead" style="margin:0">To help you book hotels and rental cars, Next Stop Club links to trusted travel partners. When you book through those links we may earn a small commission, at no extra cost to you. It helps keep the app free.</p>
+    </div>
+  </section>
+
+  <div class="cta" id="contact">
+    <h2>Coming soon to Google Play</h2>
+    <p>Next Stop Club is launching on Android first. Questions, ideas or partnerships: <a href="mailto:nextstopclub7@gmail.com" style="color:#fff;font-weight:800">nextstopclub7@gmail.com</a></p>
+  </div>
+
+  <footer>
+    <span>© 2026 Next Stop Club</span>
+    <span><a href="privacy.html">Privacy policy</a> · Photos: Wikimedia Commons</span>
+  </footer>
+</div>
+</body>
+</html>
