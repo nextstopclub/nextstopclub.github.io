@@ -1114,7 +1114,7 @@
   <div id="cookies" hidden style="position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(15,30,61,.18);padding:16px 18px;z-index:99;font-size:15px;line-height:1.45">
     <p id="ck-text" style="margin:0 0 12px">We use cookies from our travel partner Travelpayouts to know when a booking comes from our links. It helps keep the app free. <a href="privacy.html">Privacy policy</a></p>
     <div style="display:flex;gap:10px">
-      <button id="ck-no" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer">Reject</button>
+      <button id="ck-no" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer">Only necessary</button>
       <button id="ck-yes" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:15px;cursor:pointer">Accept</button>
     </div>
   </div>
@@ -1123,7 +1123,7 @@
     var box=document.getElementById("cookies");
     if(/^es/i.test(navigator.language||"")){
       document.getElementById("ck-text").innerHTML='Usamos cookies de nuestro socio de viajes Travelpayouts para saber cuándo una reserva llega desde nuestros enlaces. Así la app sigue siendo gratis. <a href="privacy.html">Política de privacidad</a>';
-      document.getElementById("ck-no").textContent="Rechazar";
+      document.getElementById("ck-no").textContent="Solo necesarias";
       document.getElementById("ck-yes").textContent="Aceptar";
     }
     function choice(){try{return localStorage.getItem("nsc-cookies")}catch(e){return null}}
