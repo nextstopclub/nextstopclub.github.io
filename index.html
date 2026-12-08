@@ -58,7 +58,11 @@
   footer{color:var(--muted);font-size:14px;padding:40px 0 50px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   @media (max-width:640px){.hero{padding:44px 24px}nav a:not(:last-child){display:none}}
 </style>
-<script data-cmp-ab="2">(function(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrldtp.cc/NjE0MDcz.js?t=614073";document.head.appendChild(s);})();</script>
+<script>
+  // Travelpayouts Drive: solo se carga si la persona acepta las cookies
+  function nscDrive(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrldtp.cc/NjE0MDcz.js?t=614073";document.head.appendChild(s);}
+  try{if(localStorage.getItem("nsc-cookies")==="yes")nscDrive();}catch(e){}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -1103,9 +1107,32 @@
 
   <footer>
     <span>© 2026 Next Stop Club</span>
-    <span><a href="privacy.html">Privacy policy</a> · Photos: Wikimedia Commons</span>
+    <span><a href="privacy.html">Privacy policy</a> · <a href="#" onclick="return nscCookies()">Cookies</a> · Photos: Wikimedia Commons</span>
   </footer>
 </div>
 <div style="display:none">Impact-Site-Verification: c2a443a4-7cc7-45cb-9a6d-e075a1d35e15</div>
+  <div id="cookies" hidden style="position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(15,30,61,.18);padding:16px 18px;z-index:99;font-size:15px;line-height:1.45">
+    <p id="ck-text" style="margin:0 0 12px">We use cookies from our travel partner Travelpayouts to know when a booking comes from our links. It helps keep the app free. <a href="privacy.html">Privacy policy</a></p>
+    <div style="display:flex;gap:10px">
+      <button id="ck-no" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer">Reject</button>
+      <button id="ck-yes" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:15px;cursor:pointer">Accept</button>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var box=document.getElementById("cookies");
+    if(/^es/i.test(navigator.language||"")){
+      document.getElementById("ck-text").innerHTML='Usamos cookies de nuestro socio de viajes Travelpayouts para saber cuándo una reserva llega desde nuestros enlaces. Así la app sigue siendo gratis. <a href="privacy.html">Política de privacidad</a>';
+      document.getElementById("ck-no").textContent="Rechazar";
+      document.getElementById("ck-yes").textContent="Aceptar";
+    }
+    function choice(){try{return localStorage.getItem("nsc-cookies")}catch(e){return null}}
+    function save(v){try{localStorage.setItem("nsc-cookies",v)}catch(e){}box.hidden=true;}
+    document.getElementById("ck-yes").onclick=function(){var had=choice()==="yes";save("yes");if(!had)nscDrive();};
+    document.getElementById("ck-no").onclick=function(){var had=choice()==="yes";save("no");if(had)location.reload();};
+    window.nscCookies=function(){box.hidden=false;return false;};
+    if(!choice())box.hidden=false;
+  })();
+  </script>
 </body>
 </html>
